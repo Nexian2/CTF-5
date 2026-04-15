@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vestro-ctf
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLAG
+        value: BakaCTF{A1d3nP1erc3?}
+      - key: SECRET_KEY
+        value: change_this_to_random_string
+      - key: PYTHON_VERSION
+        value: 3.11.0
